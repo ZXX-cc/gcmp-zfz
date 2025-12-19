@@ -1,0 +1,271 @@
+{
+  "info": {
+    "name": "GCMP Flight Control API",
+    "_postman_id": "gcmp-flight-control-v1",
+    "description": "地面站飞行控制API测试集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. 基础控制",
+      "item": [
+        {
+          "name": "获取飞行状态",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/flight/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "status"]
+            }
+          }
+        },
+        {
+          "name": "解锁飞机",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/flight/arm",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "arm"]
+            }
+          }
+        },
+        {
+          "name": "上锁飞机",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"force\": false}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/flight/disarm",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "disarm"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. 起飞和降落",
+      "item": [
+        {
+          "name": "起飞到默认高度50m",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"altitude\": 50.0}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/flight/takeoff",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "takeoff"]
+            }
+          }
+        },
+        {
+          "name": "起飞到指定高度100m",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"altitude\": 100.0}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/flight/takeoff",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "takeoff"]
+            }
+          }
+        },
+        {
+          "name": "降落",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/flight/land",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "land"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. 一键启航-异步模式",
+      "item": [
+        {
+          "name": "启动一键启航流程",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has success field', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.success).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/flight/one-click-takeoff",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "one-click-takeoff"]
+            }
+          }
+        },
+        {
+          "name": "查询一键启航状态",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response contains state', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data).to.have.property('state');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/flight/one-click-takeoff/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "one-click-takeoff", "status"]
+            }
+          }
+        },
+        {
+          "name": "取消一键启航",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/flight/one-click-takeoff/cancel",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "one-click-takeoff", "cancel"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. 一键启航-同步模式",
+      "item": [
+        {
+          "name": "一键启航-阻塞等待完成",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/flight/one-click-takeoff/sync",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "one-click-takeoff", "sync"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. 返航",
+      "item": [
+        {
+          "name": "一键返航",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/flight/one-click-return",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "one-click-return"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. 机巢遥测",
+      "item": [
+        {
+          "name": "获取机巢环境数据",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/nest/environment",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nest", "environment"]
+            }
+          }
+        },
+        {
+          "name": "获取机巢状态",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/nest/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nest", "status"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

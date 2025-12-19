@@ -1,0 +1,457 @@
+{
+  "info": {
+    "name": "机巢遥测系统 API",
+    "description": "MAVLink 机巢环境监测和状态管理 API 接口集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "12345678"
+  },
+  "item": [
+    {
+      "name": "系统信息",
+      "item": [
+        {
+          "name": "根路径",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": [""]
+            },
+            "description": "获取系统基本信息和可用功能"
+          },
+          "response": []
+        },
+        {
+          "name": "健康检查",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            },
+            "description": "检查系统健康状态和模块初始化情况"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "环境数据",
+      "item": [
+        {
+          "name": "获取机巢环境数据",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/nest/environment",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nest", "environment"]
+            },
+            "description": "获取完整的机巢环境监测数据\n\n返回字段：\n- nest_temperature: 机巢内部温度 (°C)\n- wind_direction: 风向 (0-360°)\n- wind_speed: 风速 (m/s)\n- atmospheric_pressure: 大气压力 (kPa)\n- rainfall: 降雨量 (mm/h)\n- ac_temp: 空调温度设定\n- gcs_order: 地面站指令\n- last_update: 最后更新时间戳\n- data_valid: 数据有效性"
+          },
+          "response": [
+            {
+              "name": "成功响应",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/nest/environment",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "nest", "environment"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n    \"nest_temperature\": 25.5,\n    \"wind_direction\": 180.0,\n    \"wind_speed\": 5.2,\n    \"atmospheric_pressure\": 101.3,\n    \"rainfall\": 0.0,\n    \"ac_temp\": 24,\n    \"gcs_order\": 0,\n    \"last_update\": 1728598234.567,\n    \"data_valid\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "获取风力信息",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/nest/wind",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nest", "wind"]
+            },
+            "description": "单独获取风向和风速信息"
+          },
+          "response": []
+        },
+        {
+          "name": "获取天气概况",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/nest/weather",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nest", "weather"]
+            },
+            "description": "获取天气数据摘要\n\n包含：温度、气压、降雨、风速、风向"
+          },
+          "response": []
+        },
+        {
+          "name": "获取温度信息",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/nest/temperature",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nest", "temperature"]
+            },
+            "description": "获取机巢温度和空调温度"
+          },
+          "response": []
+        },
+        {
+          "name": "获取降雨量",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/nest/rainfall",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nest", "rainfall"]
+            },
+            "description": "获取当前降雨量信息"
+          },
+          "response": []
+        },
+        {
+          "name": "获取大气压力",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/nest/pressure",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nest", "pressure"]
+            },
+            "description": "获取大气压力数据"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "状态数据",
+      "item": [
+        {
+          "name": "获取机巢状态",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/nest/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nest", "status"]
+            },
+            "description": "获取无人机-机巢状态数据\n\n返回字段：\n- rel_alt: 相对地面高度 (m)\n- status: 状态标志位\n- last_update: 最后更新时间戳\n- data_valid: 数据有效性"
+          },
+          "response": [
+            {
+              "name": "成功响应",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/nest/status",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "nest", "status"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n    \"rel_alt\": 0.0,\n    \"status\": 35,\n    \"last_update\": 1728598234.567,\n    \"data_valid\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "获取解码后的状态",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/nest/status/decoded?status=",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nest", "status", "decoded"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "状态值（可选，留空使用当前状态）"
+                }
+              ]
+            },
+            "description": "将状态位解析为具体的状态标志\n\n返回各个状态位的含义：\n- door_open: 舱门是否打开\n- charging: 是否正在充电\n- uav_present: 无人机是否在位\n- emergency: 是否处于紧急状态\n- maintenance: 是否处于维护模式\n- ready: 是否就绪"
+          },
+          "response": [
+            {
+              "name": "解码示例",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/nest/status/decoded",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "nest", "status", "decoded"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n    \"door_open\": true,\n    \"charging\": false,\n    \"uav_present\": true,\n    \"emergency\": false,\n    \"maintenance\": false,\n    \"ready\": true\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "综合数据",
+      "item": [
+        {
+          "name": "获取所有机巢数据",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/nest/all",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nest", "all"]
+            },
+            "description": "一次性获取所有机巢相关数据\n\n包含：\n- environment: 环境数据\n- status: 状态数据\n- weather: 天气概况\n- statistics: 统计信息"
+          },
+          "response": [
+            {
+              "name": "完整数据",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/nest/all",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "nest", "all"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n    \"environment\": {\n        \"nest_temperature\": 25.5,\n        \"wind_direction\": 180.0,\n        \"wind_speed\": 5.2,\n        \"atmospheric_pressure\": 101.3,\n        \"rainfall\": 0.0,\n        \"ac_temp\": 24,\n        \"gcs_order\": 0,\n        \"last_update\": 1728598234.567,\n        \"data_valid\": true\n    },\n    \"status\": {\n        \"rel_alt\": 0.0,\n        \"status\": 35,\n        \"last_update\": 1728598234.567,\n        \"data_valid\": true\n    },\n    \"weather\": {\n        \"temperature\": 25.5,\n        \"pressure\": 101.3,\n        \"rainfall\": 0.0,\n        \"wind_speed\": 5.2,\n        \"wind_direction\": 180.0,\n        \"valid\": true,\n        \"last_update\": 1728598234.567\n    },\n    \"statistics\": {\n        \"env_message_count\": 1523,\n        \"status_message_count\": 1520,\n        \"env_data_valid\": true,\n        \"status_data_valid\": true,\n        \"env_callbacks\": 1,\n        \"status_callbacks\": 1\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "获取统计信息",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/nest/statistics",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nest", "statistics"]
+            },
+            "description": "获取机巢模块运行统计\n\n包括：\n- 消息接收计数\n- 数据有效性\n- 回调函数数量"
+          },
+          "response": []
+        },
+        {
+          "name": "数据健康检查",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/nest/health",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nest", "health"]
+            },
+            "description": "检查机巢数据健康状态\n\n返回：\n- 各项数据的有效性\n- 最后更新时间\n- 数据年龄（秒）\n- 总体健康状态"
+          },
+          "response": [
+            {
+              "name": "健康状态",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/nest/health",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "nest", "health"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n    \"environment\": {\n        \"valid\": true,\n        \"last_update\": 1728598234.567,\n        \"age_seconds\": 2.3\n    },\n    \"status\": {\n        \"valid\": true,\n        \"last_update\": 1728598234.567,\n        \"age_seconds\": 2.3\n    },\n    \"overall_health\": true\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "适飞性评估",
+      "item": [
+        {
+          "name": "检查飞行适宜性（默认参数）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/nest/flight-check",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nest", "flight-check"]
+            },
+            "description": "使用默认参数检查天气是否适合飞行\n\n默认值：\n- max_wind_speed: 10.0 m/s\n- max_rainfall: 1.0 mm/h"
+          },
+          "response": [
+            {
+              "name": "适宜飞行",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/nest/flight-check",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "nest", "flight-check"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n    \"suitable\": true,\n    \"reason\": \"天气适宜\",\n    \"wind_ok\": true,\n    \"rain_ok\": true,\n    \"wind_speed\": 5.2,\n    \"rainfall\": 0.0\n}"
+            },
+            {
+              "name": "不适宜飞行",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/nest/flight-check",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "nest", "flight-check"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n    \"suitable\": false,\n    \"reason\": \"风速过大(12.5 m/s), 降雨量过大(2.3 mm/h)\",\n    \"wind_ok\": false,\n    \"rain_ok\": false,\n    \"wind_speed\": 12.5,\n    \"rainfall\": 2.3\n}"
+            }
+          ]
+        },
+        {
+          "name": "检查飞行适宜性（自定义参数）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/nest/flight-check?max_wind_speed=12&max_rainfall=0.5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nest", "flight-check"],
+              "query": [
+                {
+                  "key": "max_wind_speed",
+                  "value": "12",
+                  "description": "最大允许风速 (m/s)"
+                },
+                {
+                  "key": "max_rainfall",
+                  "value": "0.5",
+                  "description": "最大允许降雨量 (mm/h)"
+                }
+              ]
+            },
+            "description": "使用自定义阈值检查飞行适宜性\n\n可根据不同无人机的抗风能力和防水等级设置不同参数"
+          },
+          "response": []
+        },
+        {
+          "name": "检查飞行适宜性（严格模式）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/nest/flight-check?max_wind_speed=8&max_rainfall=0.2",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nest", "flight-check"],
+              "query": [
+                {
+                  "key": "max_wind_speed",
+                  "value": "8",
+                  "description": "更严格的风速限制"
+                },
+                {
+                  "key": "max_rainfall",
+                  "value": "0.2",
+                  "description": "更严格的降雨限制"
+                }
+              ]
+            },
+            "description": "严格模式：适用于小型无人机或恶劣天气预警"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "info": {
+    "name": "MAVLink Waypoint Manager API (Full Parameters)",
+    "description": "MAVLink航点管理系统REST API接口测试集合 - 完整参数版本",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. 连接管理",
+      "item": [
+        {
+          "name": "连接到MAVLink",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"connection_string\": \"udp:127.0.0.1:14550\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/connect",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "connect"]
+            }
+          }
+        },
+        {
+          "name": "获取连接状态",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8000/api/status",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "status"]
+            }
+          }
+        },
+        {
+          "name": "断开连接",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "http://localhost:8000/api/disconnect",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "disconnect"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. 航点管理（完整参数）",
+      "item": [
+        {
+          "name": "获取所有航点",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8000/api/waypoints",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "waypoints"]
+            }
+          }
+        },
+        {
+          "name": "添加普通航点（简化参数）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": 39.908823,\n  \"lon\": 116.397470,\n  \"alt\": 100\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/waypoints",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "waypoints"]
+            }
+          }
+        },
+        {
+          "name": "添加起飞航点（完整参数）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": 39.908823,\n  \"lon\": 116.397470,\n  \"alt\": 50,\n  \"command\": 22,\n  \"frame\": 3,\n  \"param1\": 5.0,\n  \"param2\": 0.0,\n  \"param3\": 0.0,\n  \"param4\": 0.0,\n  \"autocontinue\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/waypoints",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "waypoints"]
+            }
+          }
+        },
+        {
+          "name": "添加盘旋航点（带停留时间）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": 39.909000,\n  \"lon\": 116.398000,\n  \"alt\": 120,\n  \"command\": 18,\n  \"frame\": 3,\n  \"param1\": 30.0,\n  \"param2\": 0.0,\n  \"param3\": 10.0,\n  \"param4\": 0.0,\n  \"autocontinue\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/waypoints",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "waypoints"]
+            }
+          }
+        },
+        {
+          "name": "添加降落航点",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": 39.908823,\n  \"lon\": 116.397470,\n  \"alt\": 0,\n  \"command\": 21,\n  \"frame\": 3,\n  \"param1\": 0.0,\n  \"param2\": 0.0,\n  \"param3\": 0.0,\n  \"param4\": 0.0,\n  \"autocontinue\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/waypoints",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "waypoints"]
+            }
+          }
+        },
+        {
+          "name": "更新航点（部分参数）",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": 39.909500,\n  \"alt\": 150,\n  \"param1\": 10.0\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/waypoints/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "waypoints", "1"]
+            }
+          }
+        },
+        {
+          "name": "更新航点（完整参数）",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": 39.910000,\n  \"lon\": 116.399000,\n  \"alt\": 180,\n  \"command\": 16,\n  \"frame\": 3,\n  \"param1\": 15.0,\n  \"param2\": 5.0,\n  \"param3\": 0.0,\n  \"param4\": 90.0,\n  \"autocontinue\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/waypoints/2",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "waypoints", "2"]
+            }
+          }
+        },
+        {
+          "name": "删除航点",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:8000/api/waypoints/0",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "waypoints", "0"]
+            }
+          }
+        },
+        {
+          "name": "清除所有航点",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "http://localhost:8000/api/waypoints/clear",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "waypoints", "clear"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. 批量加载（完整参数）",
+      "item": [
+        {
+          "name": "加载完整飞行任务",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"waypoints\": [\n    {\n      \"lat\": 39.908823,\n      \"lon\": 116.397470,\n      \"alt\": 50,\n      \"command\": 22,\n      \"frame\": 3,\n      \"param1\": 5.0,\n      \"param2\": 0.0,\n      \"param3\": 0.0,\n      \"param4\": 0.0,\n      \"autocontinue\": 1\n    },\n    {\n      \"lat\": 39.909000,\n      \"lon\": 116.398000,\n      \"alt\": 100,\n      \"command\": 16,\n      \"frame\": 3,\n      \"param1\": 10.0,\n      \"param2\": 0.0,\n      \"param3\": 0.0,\n      \"param4\": 0.0,\n      \"autocontinue\": 1\n    },\n    {\n      \"lat\": 39.909500,\n      \"lon\": 116.398500,\n      \"alt\": 120,\n      \"command\": 16,\n      \"frame\": 3,\n      \"param1\": 15.0,\n      \"param2\": 0.0,\n      \"param3\": 0.0,\n      \"param4\": 0.0,\n      \"autocontinue\": 1\n    },\n    {\n      \"lat\": 39.910000,\n      \"lon\": 116.399000,\n      \"alt\": 100,\n      \"command\": 18,\n      \"frame\": 3,\n      \"param1\": 30.0,\n      \"param2\": 0.0,\n      \"param3\": 10.0,\n      \"param4\": 0.0,\n      \"autocontinue\": 1\n    },\n    {\n      \"lat\": 39.908823,\n      \"lon\": 116.397470,\n      \"alt\": 0,\n      \"command\": 21,\n      \"frame\": 3,\n      \"param1\": 0.0,\n      \"param2\": 0.0,\n      \"param3\": 0.0,\n      \"param4\": 0.0,\n      \"autocontinue\": 1\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/waypoints/load",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "waypoints", "load"]
+            }
+          }
+        },
+        {
+          "name": "加载简化飞行任务",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"waypoints\": [\n    {\"lat\": 39.908823, \"lon\": 116.397470, \"alt\": 100},\n    {\"lat\": 39.909000, \"lon\": 116.398000, \"alt\": 120},\n    {\"lat\": 39.909500, \"lon\": 116.398500, \"alt\": 140}\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/waypoints/load",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "waypoints", "load"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. 任务操作",
+      "item": [
+        {
+          "name": "从飞控下载任务",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "http://localhost:8000/api/mission/download",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "mission", "download"]
+            }
+          }
+        },
+        {
+          "name": "上传任务到飞控",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "http://localhost:8000/api/mission/upload",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "mission", "upload"]
+            }
+          }
+        },
+        {
+          "name": "设置当前航点",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"waypoint\": 2\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/mission/current",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "mission", "current"]
+            }
+          }
+        },
+        {
+          "name": "获取任务统计信息",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8000/api/mission/info",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "mission", "info"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. 常用命令参数示例",
+      "item": [
+        {
+          "name": "示例：ROI（兴趣点）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": 39.909000,\n  \"lon\": 116.398000,\n  \"alt\": 0,\n  \"command\": 201,\n  \"frame\": 3,\n  \"param1\": 0.0,\n  \"param2\": 0.0,\n  \"param3\": 0.0,\n  \"param4\": 0.0,\n  \"autocontinue\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/waypoints",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "waypoints"]
+            }
+          }
+        },
+        {
+          "name": "示例：无限盘旋",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": 39.909500,\n  \"lon\": 116.398500,\n  \"alt\": 150,\n  \"command\": 19,\n  \"frame\": 3,\n  \"param1\": 0.0,\n  \"param2\": 0.0,\n  \"param3\": 20.0,\n  \"param4\": 0.0,\n  \"autocontinue\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/waypoints",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "waypoints"]
+            }
+          }
+        },
+        {
+          "name": "示例：盘旋到指定高度",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": 39.910000,\n  \"lon\": 116.399000,\n  \"alt\": 200,\n  \"command\": 31,\n  \"frame\": 3,\n  \"param1\": 1.0,\n  \"param2\": 0.0,\n  \"param3\": 15.0,\n  \"param4\": 0.0,\n  \"autocontinue\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/waypoints",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "waypoints"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<mavlink>
+    <version>3</version>
+    <dialect>8</dialect>
+
+    <messages>
+        <message id="12000" name="DRONE_NEST_ENVIRONMENT">
+            <description>Drone nest environmental monitoring data</description>
+            <field type="uint32_t" name="gcs_order">Gcs order</field>
+            <field type="float" name="nest_temperature" units="degC">Nest internal temperature</field>
+            <field type="float" name="wind_direction" units="deg">Wind direction (0-360 from true North)</field>
+            <field type="float" name="wind_speed" units="m/s">Wind speed magnitude</field>
+            <field type="float" name="atmospheric_pressure" units="kPa">Barometric pressure</field>
+            <field type="float" name="rainfall" units="mm/h">Precipitation rate</field>
+            <field type="uint16_t" name="ac_temp">Air conditioning temperature</field>
+        </message>
+
+        <message id="12002" name="UAV_AND_NEST">
+            <wip/>
+            <description>Nest and UAV status</description>
+            <field type="float" name="rel_alt" units="m">Relative ground altitude</field>
+            <field type="uint16_t" name="status">Status flags</field>
+        </message>
+    </messages>
+</mavlink>

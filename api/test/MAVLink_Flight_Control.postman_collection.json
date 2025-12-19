@@ -1,0 +1,177 @@
+{
+  "info": {
+    "name": "MAVLink Flight Control API (精简版)",
+    "_postman_id": "flight-control-collection-lite",
+    "description": "MAVLink 飞行控制 API - 一键启航/返航、解锁/上锁",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "🚀 一键启航/返航",
+      "item": [
+        {
+          "name": "一键启航",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/flight/one-click-takeoff",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "one-click-takeoff"]
+            },
+            "description": "自动执行：解锁 → 切换AUTO模式 → 执行航线"
+          }
+        },
+        {
+          "name": "一键返航",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/flight/one-click-return",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "one-click-return"]
+            },
+            "description": "切换到RTL模式，返回起飞点并降落"
+          }
+        }
+      ]
+    },
+    {
+      "name": "⚙️ 解锁/上锁",
+      "item": [
+        {
+          "name": "解锁飞机",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/flight/arm",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "arm"]
+            }
+          }
+        },
+        {
+          "name": "上锁飞机",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"force\": false}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/flight/disarm",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "disarm"]
+            }
+          }
+        },
+        {
+          "name": "强制上锁飞机",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"force\": true}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/flight/disarm",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "disarm"]
+            }
+          }
+        },
+        {
+          "name": "🛫 起飞和降落",
+          "item": [
+            {
+              "name": "起飞（默认50米）",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"altitude\": 50.0\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/flight/takeoff",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "flight", "takeoff"]
+                },
+                "description": "起飞到指定高度（默认50米）\n\n⚠️ 需要先解锁飞机"
+              }
+            },
+            {
+              "name": "起飞（自定义高度）",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"altitude\": 100.0\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/flight/takeoff",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "flight", "takeoff"]
+                },
+                "description": "起飞到100米高度"
+              }
+            },
+            {
+              "name": "降落",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/flight/land",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "flight", "land"]
+                },
+                "description": "在当前位置降落（自动切换到LAND模式）"
+              }
+            }
+          ]
+        }
+
+      ]
+    },
+    {
+      "name": "📊 状态查询",
+      "item": [
+        {
+          "name": "查看飞行状态",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/flight/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "status"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}

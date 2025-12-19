@@ -1,0 +1,793 @@
+{
+	"info": {
+		"_postman_id": "gimbal-control-api-v1",
+		"name": "云台控制 API (Gimbal Control)",
+		"description": "ViewLink 云台控制接口测试集合",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "gimbal_ip",
+			"value": "192.168.0.119",
+			"type": "string"
+		},
+		{
+			"key": "gimbal_port",
+			"value": "2000",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. 状态检查",
+			"item": [
+				{
+					"name": "健康检查",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": ["{{base_url}}"],
+							"path": ["health"]
+						}
+					}
+				},
+				{
+					"name": "获取云台状态",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/gimbal/status",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "status"]
+						}
+					}
+				},
+				{
+					"name": "检查连接状态",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/gimbal/is_connected",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "is_connected"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. 连接管理",
+			"item": [
+				{
+					"name": "初始化 SDK",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/gimbal/initialize",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "initialize"]
+						}
+					}
+				},
+				{
+					"name": "连接云台（默认参数）",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"timeout\": 5.0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/gimbal/connect",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "connect"]
+						}
+					}
+				},
+				{
+					"name": "连接云台（指定IP端口）",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"ip\": \"{{gimbal_ip}}\",\n    \"port\": {{gimbal_port}},\n    \"timeout\": 5.0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/gimbal/connect",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "connect"]
+						}
+					}
+				},
+				{
+					"name": "断开连接",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/gimbal/disconnect",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "disconnect"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. 云台移动控制",
+			"item": [
+				{
+					"name": "云台移动（自定义速度）",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"yaw_speed\": 3000,\n    \"pitch_speed\": 0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/gimbal/move",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "move"]
+						}
+					}
+				},
+				{
+					"name": "向左移动",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"yaw_speed\": -3000,\n    \"pitch_speed\": 0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/gimbal/move",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "move"]
+						}
+					}
+				},
+				{
+					"name": "向右移动",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"yaw_speed\": 3000,\n    \"pitch_speed\": 0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/gimbal/move",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "move"]
+						}
+					}
+				},
+				{
+					"name": "向上移动",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"yaw_speed\": 0,\n    \"pitch_speed\": 3000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/gimbal/move",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "move"]
+						}
+					}
+				},
+				{
+					"name": "向下移动",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"yaw_speed\": 0,\n    \"pitch_speed\": -3000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/gimbal/move",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "move"]
+						}
+					}
+				},
+				{
+					"name": "停止移动",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/gimbal/stop",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "stop"]
+						}
+					}
+				},
+				{
+					"name": "云台归位",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/gimbal/home",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "home"]
+						}
+					}
+				},
+				{
+					"name": "转向指定角度",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"yaw\": 45.0,\n    \"pitch\": -15.0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/gimbal/turn_to",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "turn_to"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. 快捷移动",
+			"item": [
+				{
+					"name": "快捷向左",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/gimbal/quick/left?speed=3000",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "quick", "left"],
+							"query": [
+								{
+									"key": "speed",
+									"value": "3000"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "快捷向右",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/gimbal/quick/right?speed=3000",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "quick", "right"],
+							"query": [
+								{
+									"key": "speed",
+									"value": "3000"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "快捷向上",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/gimbal/quick/up?speed=3000",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "quick", "up"],
+							"query": [
+								{
+									"key": "speed",
+									"value": "3000"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "快捷向下",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/gimbal/quick/down?speed=3000",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "quick", "down"],
+							"query": [
+								{
+									"key": "speed",
+									"value": "3000"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "5. 变焦控制",
+			"item": [
+				{
+					"name": "放大（Zoom In）",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"speed\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/gimbal/zoom_in",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "zoom_in"]
+						}
+					}
+				},
+				{
+					"name": "缩小（Zoom Out）",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"speed\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/gimbal/zoom_out",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "zoom_out"]
+						}
+					}
+				},
+				{
+					"name": "停止变焦",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/gimbal/stop_zoom",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "stop_zoom"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "6. 跟踪控制",
+			"item": [
+				{
+					"name": "开始跟踪（默认可见光）",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"x\": 640,\n    \"y\": 360,\n    \"width\": 100,\n    \"height\": 100,\n    \"template_size\": 0,\n    \"sensor\": 0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/gimbal/track/start",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "track", "start"]
+						}
+					}
+				},
+				{
+					"name": "开始跟踪（红外传感器）",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"x\": 320,\n    \"y\": 240,\n    \"width\": 64,\n    \"height\": 64,\n    \"template_size\": 64,\n    \"sensor\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/gimbal/track/start",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "track", "start"]
+						}
+					}
+				},
+				{
+					"name": "停止跟踪",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/gimbal/track/stop",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "track", "stop"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "7. 拍摄控制",
+			"item": [
+				{
+					"name": "拍照",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/gimbal/photo",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "photo"]
+						}
+					}
+				},
+				{
+					"name": "开始录像",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/gimbal/record/start",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "record", "start"]
+						}
+					}
+				},
+				{
+					"name": "停止录像",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/gimbal/record/stop",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "record", "stop"]
+						}
+					}
+				},
+				{
+					"name": "获取录像状态",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/gimbal/record/status",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "record", "status"]
+						}
+					}
+				},
+				{
+					"name": "设置录制模式（无模式）",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"mode\": 0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/gimbal/record/mode",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "record", "mode"]
+						}
+					}
+				},
+				{
+					"name": "设置录制模式（拍照模式）",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"mode\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/gimbal/record/mode",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "record", "mode"]
+						}
+					}
+				},
+				{
+					"name": "设置录制模式（录像模式）",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"mode\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/gimbal/record/mode",
+							"host": ["{{base_url}}"],
+							"path": ["gimbal", "record", "mode"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "8. 测试流程",
+			"item": [
+				{
+					"name": "完整测试流程",
+					"item": [
+						{
+							"name": "Step 1: 健康检查",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/health",
+									"host": ["{{base_url}}"],
+									"path": ["health"]
+								}
+							}
+						},
+						{
+							"name": "Step 2: 初始化SDK",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/gimbal/initialize",
+									"host": ["{{base_url}}"],
+									"path": ["gimbal", "initialize"]
+								}
+							}
+						},
+						{
+							"name": "Step 3: 连接云台",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"timeout\": 5.0\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/gimbal/connect",
+									"host": ["{{base_url}}"],
+									"path": ["gimbal", "connect"]
+								}
+							}
+						},
+						{
+							"name": "Step 4: 检查状态",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/gimbal/status",
+									"host": ["{{base_url}}"],
+									"path": ["gimbal", "status"]
+								}
+							}
+						},
+						{
+							"name": "Step 5: 云台归位",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/gimbal/home",
+									"host": ["{{base_url}}"],
+									"path": ["gimbal", "home"]
+								}
+							}
+						},
+						{
+							"name": "Step 6: 向右移动2秒",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [""],
+										"type": "text/javascript"
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"// 等待2秒后自动发送停止请求",
+											"setTimeout(function(){}, 2000);"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"yaw_speed\": 3000,\n    \"pitch_speed\": 0\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/gimbal/move",
+									"host": ["{{base_url}}"],
+									"path": ["gimbal", "move"]
+								}
+							}
+						},
+						{
+							"name": "Step 7: 停止移动",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/gimbal/stop",
+									"host": ["{{base_url}}"],
+									"path": ["gimbal", "stop"]
+								}
+							}
+						},
+						{
+							"name": "Step 8: 放大",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"speed\": 5\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/gimbal/zoom_in",
+									"host": ["{{base_url}}"],
+									"path": ["gimbal", "zoom_in"]
+								}
+							}
+						},
+						{
+							"name": "Step 9: 停止变焦",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/gimbal/stop_zoom",
+									"host": ["{{base_url}}"],
+									"path": ["gimbal", "stop_zoom"]
+								}
+							}
+						},
+						{
+							"name": "Step 10: 拍照",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/gimbal/photo",
+									"host": ["{{base_url}}"],
+									"path": ["gimbal", "photo"]
+								}
+							}
+						},
+						{
+							"name": "Step 11: 云台归位",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/gimbal/home",
+									"host": ["{{base_url}}"],
+									"path": ["gimbal", "home"]
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

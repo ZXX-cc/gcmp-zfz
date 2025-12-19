@@ -1,0 +1,552 @@
+{
+  "info": {
+    "name": "MAVLink Flight & Mode Control API",
+    "_postman_id": "flight-mode-control-collection",
+    "description": "MAVLink 飞行控制和模式管理 API - 一键启航/返航、模式切换、GUIDED控制",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "🚀 飞行控制 (Flight Control)",
+      "item": [
+        {
+          "name": "一键启航",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/flight/one-click-takeoff",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "one-click-takeoff"]
+            },
+            "description": "自动切换到AUTO模式，飞机将自动解锁、起飞并执行航线任务"
+          },
+          "response": []
+        },
+        {
+          "name": "一键返航",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/flight/one-click-return",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "one-click-return"]
+            },
+            "description": "切换到RTL模式，飞机将返回起飞点并降落"
+          },
+          "response": []
+        },
+        {
+          "name": "解锁飞机",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/flight/arm",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "arm"]
+            },
+            "description": "解锁飞机电机"
+          },
+          "response": []
+        },
+        {
+          "name": "上锁飞机",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"force\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/flight/disarm",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "disarm"]
+            },
+            "description": "上锁飞机电机"
+          },
+          "response": []
+        },
+        {
+          "name": "强制上锁飞机",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"force\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/flight/disarm",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "disarm"]
+            },
+            "description": "强制上锁飞机电机（⚠️ 仅紧急情况使用）"
+          },
+          "response": []
+        },
+        {
+          "name": "查看飞行状态",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/flight/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "flight", "status"]
+            },
+            "description": "获取飞行控制状态（解锁状态、模式、航点信息等）"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🎮 模式管理 (Mode Control)",
+      "item": [
+        {
+          "name": "获取所有可用模式",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mode/available",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mode", "available"]
+            },
+            "description": "获取所有支持的飞行模式列表"
+          },
+          "response": []
+        },
+        {
+          "name": "获取当前模式",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mode/current",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mode", "current"]
+            },
+            "description": "获取当前飞行模式（ID和名称）"
+          },
+          "response": []
+        },
+        {
+          "name": "查看模式管理状态",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mode/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mode", "status"]
+            },
+            "description": "获取模式管理模块的完整状态"
+          },
+          "response": []
+        },
+        {
+          "name": "切换到AUTO模式",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"AUTO\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/mode/set",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mode", "set"]
+            },
+            "description": "切换到AUTO模式（自动任务模式）"
+          },
+          "response": []
+        },
+        {
+          "name": "切换到RTL模式",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"RTL\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/mode/set",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mode", "set"]
+            },
+            "description": "切换到RTL模式（返航模式）"
+          },
+          "response": []
+        },
+        {
+          "name": "切换到GUIDED模式",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"GUIDED\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/mode/set",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mode", "set"]
+            },
+            "description": "切换到GUIDED模式（引导模式）"
+          },
+          "response": []
+        },
+        {
+          "name": "切换到LOITER模式",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"LOITER\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/mode/set",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mode", "set"]
+            },
+            "description": "切换到LOITER模式（悬停模式）"
+          },
+          "response": []
+        },
+        {
+          "name": "切换到LAND模式",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"LAND\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/mode/set",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mode", "set"]
+            },
+            "description": "切换到LAND模式（降落模式）"
+          },
+          "response": []
+        },
+        {
+          "name": "切换到STABILIZE模式",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"STABILIZE\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/mode/set",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mode", "set"]
+            },
+            "description": "切换到STABILIZE模式（自稳模式）"
+          },
+          "response": []
+        },
+        {
+          "name": "切换到ALT_HOLD模式",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"ALT_HOLD\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/mode/set",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mode", "set"]
+            },
+            "description": "切换到ALT_HOLD模式（定高模式）"
+          },
+          "response": []
+        },
+        {
+          "name": "通过模式ID切换（示例：切换到AUTO）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"3\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/mode/set",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mode", "set"]
+            },
+            "description": "使用模式ID切换（3 = AUTO）"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🎯 GUIDED模式控制",
+      "item": [
+        {
+          "name": "GUIDED飞往指定位置",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": -35.363261,\n  \"lon\": 149.165237,\n  \"alt\": 100.0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/mode/guided/goto",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mode", "guided", "goto"]
+            },
+            "description": "在GUIDED模式下飞往指定GPS坐标\n\n⚠️ 注意：需要先切换到GUIDED模式"
+          },
+          "response": []
+        },
+        {
+          "name": "GUIDED向前飞行",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distance\": 50.0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/mode/guided/forward",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mode", "guided", "forward"]
+            },
+            "description": "在GUIDED模式下向前飞行指定距离（米）\n\n⚠️ 注意：需要先切换到GUIDED模式"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "📊 系统状态",
+      "item": [
+        {
+          "name": "检查API健康状态",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            },
+            "description": "检查API服务器和所有模块的健康状态"
+          },
+          "response": []
+        },
+        {
+          "name": "查看API信息",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": [""]
+            },
+            "description": "查看API版本、功能列表等信息"
+          },
+          "response": []
+        },
+        {
+          "name": "检查MAVLink连接状态",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/connection/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "connection", "status"]
+            },
+            "description": "检查MAVLink连接状态"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🛠️ 测试流程示例",
+      "item": [
+        {
+          "name": "完整流程1：一键启航到返航",
+          "item": [
+            {
+              "name": "1. 查看系统状态",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/flight/status"
+              }
+            },
+            {
+              "name": "2. 一键启航",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": "{{base_url}}/api/flight/one-click-takeoff"
+              }
+            },
+            {
+              "name": "3. 查看飞行状态",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/flight/status"
+              }
+            },
+            {
+              "name": "4. 一键返航",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": "{{base_url}}/api/flight/one-click-return"
+              }
+            }
+          ]
+        },
+        {
+          "name": "完整流程2：模式切换测试",
+          "item": [
+            {
+              "name": "1. 查看可用模式",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/mode/available"
+              }
+            },
+            {
+              "name": "2. 查看当前模式",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/mode/current"
+              }
+            },
+            {
+              "name": "3. 切换到GUIDED模式",
+              "request": {
+                "method": "POST",
+                "header": [{"key": "Content-Type", "value": "application/json"}],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"mode\": \"GUIDED\"}"
+                },
+                "url": "{{base_url}}/api/mode/set"
+              }
+            },
+            {
+              "name": "4. 飞往指定位置",
+              "request": {
+                "method": "POST",
+                "header": [{"key": "Content-Type", "value": "application/json"}],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"lat\": -35.363261, \"lon\": 149.165237, \"alt\": 100.0}"
+                },
+                "url": "{{base_url}}/api/mode/guided/goto"
+              }
+            },
+            {
+              "name": "5. 切换到RTL返航",
+              "request": {
+                "method": "POST",
+                "header": [{"key": "Content-Type", "value": "application/json"}],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"mode\": \"RTL\"}"
+                },
+                "url": "{{base_url}}/api/mode/set"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}

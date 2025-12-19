@@ -1,0 +1,137 @@
+{
+  "info": {
+    "name": "无人机任务管理系统 API",
+    "description": "Drone Mission Management System API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "健康检查",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "创建任务",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"农田巡检任务001\",\n  \"device_id\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"status\": \"draft\",\n  \"flight_speed\": 5.5,\n  \"photo_interval\": 30,\n  \"execution_conditions\": {\n    \"min_battery\": 30,\n    \"max_wind_speed\": 10,\n    \"weather\": \"sunny\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/missions",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "missions"]
+        }
+      }
+    },
+    {
+      "name": "获取单个任务",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/missions/{{mission_id}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "missions", "{{mission_id}}"]
+        }
+      }
+    },
+    {
+      "name": "获取任务列表",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/missions?limit=20&offset=0",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "missions"],
+          "query": [
+            {
+              "key": "device_id",
+              "value": "123e4567-e89b-12d3-a456-426614174000",
+              "disabled": true
+            },
+            {
+              "key": "status",
+              "value": "draft",
+              "disabled": true
+            },
+            {
+              "key": "limit",
+              "value": "20"
+            },
+            {
+              "key": "offset",
+              "value": "0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "更新任务状态",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"executing\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/missions/{{mission_id}}/status",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "missions", "{{mission_id}}", "status"]
+        }
+      }
+    },
+    {
+      "name": "删除任务",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/missions/{{mission_id}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "missions", "{{mission_id}}"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "mission_id",
+      "value": "请替换为实际的任务ID"
+    }
+  ]
+}
